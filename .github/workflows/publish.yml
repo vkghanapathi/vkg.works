@@ -19,7 +19,7 @@ concurrency:
 jobs:
   test-and-deploy:
     name: Test, Build, Deploy, Announce
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     permissions:
       contents: write   # Required to commit state files back
 

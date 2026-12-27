@@ -352,6 +352,9 @@ def render_site(sections: dict[str, list[ArticleData]], site_url: str, env: Envi
                 alias_dir.mkdir(parents=True, exist_ok=True)
                 (alias_dir / 'index.html').write_text(html, encoding='utf-8')
                 for old in item.redirect_from:
+                    # An empty, climbing or section address would overwrite another page.
+                    if not re.fullmatch(r'[\w-]+(/[\w-]+)*', old) or old in sections or old == item.top_level_alias:
+                        raise ValueError(f'{item.title}: unusable redirect_from address {old!r}')
                     old_dir = SITE_DIR / old
                     old_dir.mkdir(parents=True, exist_ok=True)
                     (old_dir / 'index.html').write_text(
@@ -587,6 +590,7 @@ def split_verses(body_html: str) -> list[dict]:
 def _redirect_page(target: str, site_url: str, title: str) -> str:
     """A static forwarding page (the host serves plain files)."""
     t = html_mod.escape(title)
+    target, site_url = html_mod.escape(target), html_mod.escape(site_url)
     return (f'<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><title>{t}</title>'
             f'<link rel="canonical" href="{site_url}{target}"><meta http-equiv="refresh" content="0; url={target}">'
             f'</head><body><p><a href="{target}">{t}</a></p></body></html>')

@@ -17,7 +17,9 @@ language: sa
 subject: Devotional Music
 topic:
 - Ganapati
-top_level_alias: ganapati_bhajan
+top_level_alias: compose/ganapati_bhajan
+redirect_from:
+- ganapati_bhajan
 lyrics_tabs:
   audio:
   - file: ganapati-bhajan-3.mp3

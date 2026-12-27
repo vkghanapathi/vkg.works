@@ -2,6 +2,7 @@
    Data comes from the `lyrics_tabs` frontmatter; media from content/songs/{slug}/. #}
 {% set media = '/' ~ section_name ~ '/' ~ slug ~ '/' %}
 {% set langs = [('te','తెలుగు'), ('kn','ಕನ್ನಡ'), ('ml','മലയാളം'), ('hi','हिन्दी'), ('en','English')] %}
+{% if lyrics_tabs.langs %}{% set langs = langs | selectattr(0, 'in', lyrics_tabs.langs) | list %}{% endif %}
 {% set heads = {'te': ('పల్లవి', 'చరణం'), 'kn': ('ಪಲ್ಲವಿ', 'ಚರಣ'), 'ml': ('പല്ലവി', 'ചരണം'), 'hi': ('पल्लवी', 'चरण'), 'en': ('Refrain', 'Stanza')} %}
 {% set notes = {'te': 'భావార్థం, వ్యాఖ్యానం', 'kn': 'ಭಾವಾರ್ಥ, ವ್ಯಾಖ್ಯಾನ', 'ml': 'വ്യാഖ്യാനം', 'hi': 'भावार्थ, व्याख्या', 'en': 'Commentary'} %}
 <section class="lt" id="lt">
@@ -10,8 +11,13 @@
     {% for a in lyrics_tabs.audio %}
     <div class="lt-audio">
       <p>Listen - {{ a.label }}</p>
+      {% if a.embed %}
+      <iframe src="{{ a.embed }}" title="{{ a.label }}" loading="lazy" allow="autoplay; encrypted-media"></iframe>
+      <a href="{{ a.link }}" target="_blank" rel="noopener">Listen on Suno</a>
+      {% else %}
       <audio controls preload="metadata" src="{{ media }}{{ a.file }}"></audio>
       <a href="{{ media }}{{ a.file }}" download>Download MP3</a>
+      {% endif %}
     </div>
     {% endfor %}
   </div>
@@ -37,8 +43,8 @@
     {% for key in lyrics_tabs.order %}
     {% set st = lyrics_tabs.stanzas[key] %}
     <div class="lt-stanza">
-      <h2 class="lt-num" lang="{{ code }}">{{ heads[code][1] ~ ' ' ~ st.number if st.number else heads[code][0] }}</h2>
-      <p class="lt-lyric" lang="sa">
+      <h2 class="lt-num" lang="{{ code }}">{% if st.head %}{{ st.head[code] }}{% elif st.number %}{{ heads[code][1] }} {{ st.number }}{% else %}{{ heads[code][0] }}{% endif %}</h2>
+      <p class="lt-lyric" lang="{{ lyrics_tabs.lyric_lang or 'sa' }}">
         {%- for ln in st.lines %}<span>{{ ln }}</span>{% endfor -%}
       </p>
       {% if key not in seen %}
@@ -67,11 +73,13 @@
 
   <button type="button" class="lt-print" onclick="window.print()">Print / Save PDF</button>
 
+  {% if lyrics_tabs.images %}
   <div class="lt-gallery">
     {% for im in lyrics_tabs.images %}
     <a href="{{ media }}{{ im }}"><img src="{{ media }}{{ im }}" loading="lazy" alt="Kerala temple mural of Ganapati, {{ loop.index }} of {{ loop.length }}"></a>
     {% endfor %}
   </div>
+  {% endif %}
   {% if lyrics_tabs.credit %}<p class="lt-note">{{ lyrics_tabs.credit }}</p>{% endif %}
 </section>
 
@@ -81,6 +89,7 @@
 .lt-audio { background: var(--color-surface); border: 1px solid var(--color-border); border-radius: 6px; padding: 1rem; }
 .lt-audio p { margin: 0 0 .5rem; }
 .lt-audio audio { width: 100%; display: block; }
+.lt-audio iframe { width: 100%; height: 240px; border: 0; border-radius: 6px; display: block; }
 .lt a { color: #1d5a9e; display: inline-block; padding: .8rem 0; }
 .lt-tabs { display: flex; flex-wrap: wrap; gap: .5rem; margin: 1.5rem 0 1rem; }
 .lt-tabs button { min-height: 56px; padding: .4rem 1.1rem; font: inherit; color: var(--color-text);

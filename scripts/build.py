@@ -351,6 +351,11 @@ def render_site(sections: dict[str, list[ArticleData]], site_url: str, env: Envi
                 alias_dir = SITE_DIR / item.top_level_alias
                 alias_dir.mkdir(parents=True, exist_ok=True)
                 (alias_dir / 'index.html').write_text(html, encoding='utf-8')
+                for old in item.redirect_from:
+                    old_dir = SITE_DIR / old
+                    old_dir.mkdir(parents=True, exist_ok=True)
+                    (old_dir / 'index.html').write_text(
+                        _redirect_page(f'/{item.top_level_alias}/', site_url, item.title), encoding='utf-8')
 
             if verses:
                 show_dir = item_dir / 'slideshow'
@@ -405,6 +410,16 @@ def render_site(sections: dict[str, list[ArticleData]], site_url: str, env: Envi
             ch_count += 1
     if ch_count:
         print(f'  Rendered {ch_count} book chapter pages')
+
+    # Compositions index: every published item with an address under /compose/
+    composed = sorted((i for items in sections.values() for i in items
+                       if (getattr(i, 'top_level_alias', None) or '').startswith('compose/')),
+                      key=lambda i: i.date or '', reverse=True)
+    if composed:
+        compose_dir = SITE_DIR / 'compose'
+        compose_dir.mkdir(parents=True, exist_ok=True)
+        (compose_dir / 'index.html').write_text(
+            env.get_template('compose.html').render(items=composed), encoding='utf-8')
 
     # Render live page
     _render_live(env)
@@ -567,6 +582,14 @@ def split_verses(body_html: str) -> list[dict]:
 
     # Strategy 3 — one slide per line.
     return [{'heading': '', 'text': ln, 'num': None} for ln in lines]
+
+
+def _redirect_page(target: str, site_url: str, title: str) -> str:
+    """A static forwarding page (the host serves plain files)."""
+    t = html_mod.escape(title)
+    return (f'<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><title>{t}</title>'
+            f'<link rel="canonical" href="{site_url}{target}"><meta http-equiv="refresh" content="0; url={target}">'
+            f'</head><body><p><a href="{target}">{t}</a></p></body></html>')
 
 
 def _build_context(item: ArticleData, site_url: str) -> dict:

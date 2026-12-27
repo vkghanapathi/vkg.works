@@ -1,0 +1,32 @@
+{
+  "slug": "ganapati-bhajan",
+  "song": "content/songs/2026-12-28-ganapati-bhajan.md",
+  "duration": 158.28,
+  "pictures": {
+    "temple": {"file": "WhatsApp Image 2026-12-28 at 04.06.45 (1).jpeg", "crop": [340, 60, 1180, 1180]},
+    "m1": {"file": "WhatsApp Image 2026-12-28 at 04.06.43.jpeg"},
+    "m2": {"file": "WhatsApp Image 2026-12-28 at 04.06.43 (1).jpeg"},
+    "m3": {"file": "WhatsApp Image 2026-12-28 at 04.06.43 (2).jpeg"},
+    "m4": {"file": "WhatsApp Image 2026-12-28 at 04.06.44 (2).jpeg"},
+    "m5": {"file": "WhatsApp Image 2026-12-28 at 04.06.45.jpeg"}
+  },
+  "shots": [[0, "temple"], [8, "m1"], [27, "m5"], [43.7, "m2"], [56.6, "m3"], [78, "m4"], [90, "m1"],
+            [104, "m5"], [126, "m2"], [134, "m3"], [142, "m4"], [150, "temple"]],
+  "cards": {
+    "title": {"title": "गणपति नमस्कार", "lines": ["Ganapati Bhajan"]},
+    "end": {"title": "गणपति नमस्कार", "lines": ["Lyrics by Dr. Vamshi Krishna Ghanapāṭhī", "Music made with Suno", "vkg.works/ganapati_bhajan"]}
+  },
+  "cues": [
+    [0, "title", null],
+    [15.9, "refrain", 0], [21.8, "refrain", 1], [28.6, "refrain", 2], [33.2, "refrain", 3],
+    [38.2, "title", null],
+    [43.7, "v1", 0], [45.5, "v1", 1], [46.9, "v1", 2], [48.6, "v1", 3],
+    [50.0, "v2", 0], [52.0, "v2", 1], [53.7, "v2", 2], [55.4, "v2", 3],
+    [56.9, "refrain", 0], [62.6, "refrain", 1], [70.0, "refrain", 2], [73.9, "refrain", 3],
+    [79.0, "title", null],
+    [90.3, "v3", 0], [92.7, "v3", 1], [94.4, "v3", 2], [96.1, "v3", 3],
+    [97.3, "v4", 0], [99.7, "v4", 1], [101.2, "v4", 2], [103.0, "v4", 3],
+    [104.4, "refrain", 0], [111.6, "refrain", 1], [117.0, "refrain", 2], [121.6, "refrain", 3],
+    [127.0, "end", null]
+  ]
+}

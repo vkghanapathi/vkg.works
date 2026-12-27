@@ -51,6 +51,7 @@ class ArticleData:
     subject: Optional[str] = None         # LCSH-aligned subject heading
     topic: list = field(default_factory=list)  # Specific topic terms
     top_level_alias: Optional[str] = None  # Also publish at /{alias}/ (e.g. "pranetaa")
+    lyrics_tabs: Optional[dict] = None     # Song media + meanings per language (see _lyrics_tabs.html)
     map: list = field(default_factory=list)          # MAP verse analysis blocks
     map_status: Optional[str] = None                  # 'draft' | 'approved'
     translation_en: Optional[str] = None              # English literary translation
@@ -175,6 +176,7 @@ def convert_markdown(path: Path, section: str) -> ArticleData:
         subject=str(meta['subject']).strip() if meta.get('subject') else None,
         topic=[str(t).strip() for t in meta['topic'] if t] if isinstance(meta.get('topic'), list) else [],
         top_level_alias=str(meta['top_level_alias']).strip() if meta.get('top_level_alias') else None,
+        lyrics_tabs=meta['lyrics_tabs'] if isinstance(meta.get('lyrics_tabs'), dict) else None,
         map=meta.get('map', []) if isinstance(meta.get('map'), list) else [],
         map_status=str(meta['map_status']).strip() if meta.get('map_status') else None,
         translation_en=str(meta['translation_en']).strip() if meta.get('translation_en') else None,

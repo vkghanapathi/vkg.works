@@ -1,0 +1,144 @@
+{# Song page with audio, a lyric video per language, and meanings in tabs.
+   Data comes from the `lyrics_tabs` frontmatter; media from content/songs/{slug}/. #}
+{% set media = '/' ~ section_name ~ '/' ~ slug ~ '/' %}
+{% set langs = [('te','తెలుగు'), ('kn','ಕನ್ನಡ'), ('ml','മലയാളം'), ('hi','हिन्दी'), ('en','English')] %}
+<section class="lt" id="lt">
+  <div class="lt-audios">
+    {% for a in lyrics_tabs.audio %}
+    <div class="lt-audio">
+      <p>Listen - {{ a.label }}</p>
+      <audio controls preload="metadata" src="{{ media }}{{ a.file }}"></audio>
+      <a href="{{ media }}{{ a.file }}" download>Download MP3</a>
+    </div>
+    {% endfor %}
+  </div>
+
+  <div class="lt-tabs" role="tablist" aria-label="Language of the meaning">
+    {% for code, label in langs %}
+    <button type="button" role="tab" id="lt-tab-{{ code }}" data-lang="{{ code }}" lang="{{ code }}"
+            aria-controls="lt-panel-{{ code }}" aria-selected="{{ 'true' if code == 'en' else 'false' }}"
+            tabindex="{{ '0' if code == 'en' else '-1' }}">{{ label }}</button>
+    {% endfor %}
+  </div>
+
+  {% if lyrics_tabs.video %}
+  <video id="lt-video" controls playsinline preload="none" poster="{{ media }}{{ lyrics_tabs.poster }}"
+         data-pattern="{{ media }}{{ lyrics_tabs.video }}"
+         src="{{ media }}{{ lyrics_tabs.video | replace('{lang}', 'en') }}"></video>
+  <p class="lt-dl"><a id="lt-video-dl" href="{{ media }}{{ lyrics_tabs.video | replace('{lang}', 'en') }}" download>Download this video</a></p>
+  {% endif %}
+
+  {% for code, label in langs %}
+  <div class="lt-panel" role="tabpanel" id="lt-panel-{{ code }}" aria-labelledby="lt-tab-{{ code }}"{% if code != 'en' %} hidden{% endif %}>
+    {% set seen = [] %}
+    {% for key in lyrics_tabs.order %}
+    {% set st = lyrics_tabs.stanzas[key] %}
+    <div class="lt-stanza">
+      {% if st.number %}<span class="lt-num">{{ st.number }}</span>{% endif %}
+      <p class="lt-lyric" lang="sa">
+        {%- for ln in st.lines %}<span>{{ ln }}</span>{% endfor -%}
+      </p>
+      {% if key not in seen %}
+      {% if st.script and st.script[code] %}
+      <p class="lt-script" lang="sa">
+        {%- for ln in st.script[code] %}<span>{{ ln }}</span>{% endfor -%}
+      </p>
+      {% endif %}
+      <p class="lt-meaning" lang="{{ code }}">{{ st.meaning[code] }}</p>
+      {% endif %}
+    </div>
+    {% set _ = seen.append(key) %}
+    {% endfor %}
+  </div>
+  {% endfor %}
+
+  {% if lyrics_tabs.note %}<p class="lt-note">{{ lyrics_tabs.note }}</p>{% endif %}
+
+  <div class="lt-gallery">
+    {% for im in lyrics_tabs.images %}
+    <a href="{{ media }}{{ im }}"><img src="{{ media }}{{ im }}" loading="lazy" alt="Kerala temple mural of Ganapati, {{ loop.index }} of {{ loop.length }}"></a>
+    {% endfor %}
+  </div>
+  {% if lyrics_tabs.credit %}<p class="lt-note">{{ lyrics_tabs.credit }}</p>{% endif %}
+</section>
+
+<style>
+.lt { margin-top: 1.5rem; font-size: 1.25rem; }
+.lt-audios { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1rem; }
+.lt-audio { background: var(--color-surface); border: 1px solid var(--color-border); border-radius: 6px; padding: 1rem; }
+.lt-audio p { margin: 0 0 .5rem; }
+.lt-audio audio { width: 100%; display: block; }
+.lt a { color: #1d5a9e; display: inline-block; padding: .8rem 0; }
+.lt-tabs { display: flex; flex-wrap: wrap; gap: .5rem; margin: 1.5rem 0 1rem; }
+.lt-tabs button { min-height: 56px; padding: .4rem 1.1rem; font: inherit; color: var(--color-text);
+  background: var(--color-bg); border: 1px solid var(--color-gold); border-radius: 6px; cursor: pointer; }
+.lt-tabs button[aria-selected="true"] { background: var(--color-nav-bg); color: #fff; }
+.lt-tabs button:focus-visible { outline: 3px solid var(--color-accent); outline-offset: 2px; }
+#lt-video { width: 100%; aspect-ratio: 16 / 9; background: #1e1008; border-radius: 6px; display: block; }
+.lt-dl { margin: 0 0 1rem; }
+.lt-stanza { position: relative; padding: 1.25rem 0; border-bottom: 1px solid var(--color-border); }
+.lt-num { display: block; font-weight: 700; color: var(--color-text); }
+.lt-lyric, .lt-script, .lt-meaning { margin: 0 0 .75rem; }
+.lt-lyric span, .lt-script span { display: block; }
+.lt-lyric { font-family: 'VijayaDV', 'Nirmala UI', 'Noto Sans Devanagari', serif; font-size: 1.6rem; line-height: 1.6; }
+.lt-script { line-height: 1.7; color: #5a4330; }
+.lt-meaning { line-height: 1.75; }
+.lt-note { font-size: 1.15rem; color: #5a4330; }
+.lt-gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: .75rem; margin-top: 1.5rem; }
+.lt-gallery a { padding: 0; }
+.lt-gallery img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 6px; display: block; }
+</style>
+<script>
+(function () {
+  var root = document.getElementById('lt');
+  var tabs = [].slice.call(root.querySelectorAll('[role=tab]'));
+  var video = document.getElementById('lt-video'), dl = document.getElementById('lt-video-dl');
+  function show(lang, focus) {
+    tabs.forEach(function (t) {
+      var on = t.dataset.lang === lang;
+      t.setAttribute('aria-selected', on ? 'true' : 'false');
+      t.tabIndex = on ? 0 : -1;
+      document.getElementById('lt-panel-' + t.dataset.lang).hidden = !on;
+      if (on && focus) t.focus();
+    });
+    if (!video) return;
+    var src = video.dataset.pattern.replace('{lang}', lang);
+    if (video.getAttribute('src') === src) return;
+    var at = video.currentTime, playing = !video.paused;
+    video.src = src;
+    dl.href = src;
+    if (at > 0) {
+      video.addEventListener('loadedmetadata', function () {
+        video.currentTime = at;
+        if (playing) video.play();
+      }, { once: true });
+      video.preload = 'metadata';   // with 'none' the event above would not fire
+      video.load();
+    }
+  }
+  function pick(lang, focus) {
+    show(lang, focus);
+    try { localStorage.setItem('vkg-lang', lang); } catch (e) {}
+  }
+  tabs.forEach(function (t, i) {
+    t.addEventListener('click', function () { pick(t.dataset.lang); });
+    t.addEventListener('keydown', function (e) {
+      var d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+      if (!d) return;
+      e.preventDefault();
+      pick(tabs[(i + d + tabs.length) % tabs.length].dataset.lang, true);
+    });
+  });
+  // Only one player sounds at a time.
+  var media = [].slice.call(root.querySelectorAll('audio, video'));
+  media.forEach(function (m) {
+    m.addEventListener('play', function () {
+      media.forEach(function (o) { if (o !== m) o.pause(); });
+    });
+  });
+  var saved = null;
+  try { saved = localStorage.getItem('vkg-lang'); } catch (e) {}
+  var want = saved || (navigator.language || 'en').slice(0, 2);
+  if (tabs.some(function (t) { return t.dataset.lang === want; })) show(want);
+})();
+</script>

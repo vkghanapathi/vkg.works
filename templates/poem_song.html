@@ -62,9 +62,13 @@
     </div>
     {% endif %}
 
+    {% if lyrics_tabs %}
+    {% include "_lyrics_tabs.html" %}
+    {% else %}
     <div class="article-body vedic-text">
       {{ body_html | safe }}
     </div>
+    {% endif %}
 
     {% if notation_pdf_url %}
     <p class="download-link">

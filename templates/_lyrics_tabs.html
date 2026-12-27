@@ -2,7 +2,10 @@
    Data comes from the `lyrics_tabs` frontmatter; media from content/songs/{slug}/. #}
 {% set media = '/' ~ section_name ~ '/' ~ slug ~ '/' %}
 {% set langs = [('te','తెలుగు'), ('kn','ಕನ್ನಡ'), ('ml','മലയാളം'), ('hi','हिन्दी'), ('en','English')] %}
+{% set heads = {'te': ('పల్లవి', 'చరణం'), 'kn': ('ಪಲ್ಲವಿ', 'ಚರಣ'), 'ml': ('പല്ലവി', 'ചരണം'), 'hi': ('पल्लवी', 'चरण'), 'en': ('Refrain', 'Stanza')} %}
+{% set notes = {'te': 'భావార్థం, వ్యాఖ్యానం', 'kn': 'ಭಾವಾರ್ಥ, ವ್ಯಾಖ್ಯಾನ', 'ml': 'വ്യാഖ്യാനം', 'hi': 'भावार्थ, व्याख्या', 'en': 'Commentary'} %}
 <section class="lt" id="lt">
+  {% if lyrics_tabs.intro %}<p class="lt-intro">{{ lyrics_tabs.intro }}</p>{% endif %}
   <div class="lt-audios">
     {% for a in lyrics_tabs.audio %}
     <div class="lt-audio">
@@ -34,7 +37,7 @@
     {% for key in lyrics_tabs.order %}
     {% set st = lyrics_tabs.stanzas[key] %}
     <div class="lt-stanza">
-      {% if st.number %}<span class="lt-num">{{ st.number }}</span>{% endif %}
+      <h2 class="lt-num" lang="{{ code }}">{{ heads[code][1] ~ ' ' ~ st.number if st.number else heads[code][0] }}</h2>
       <p class="lt-lyric" lang="sa">
         {%- for ln in st.lines %}<span>{{ ln }}</span>{% endfor -%}
       </p>
@@ -45,14 +48,24 @@
       </p>
       {% endif %}
       <p class="lt-meaning" lang="{{ code }}">{{ st.meaning[code] }}</p>
+      {% if st.words and st.words[code] %}
+      <dl class="lt-words" lang="{{ code }}">
+        {% for term, sense in st.words[code] %}<div><dt>{{ term | safe }}</dt><dd>{{ sense | safe }}</dd></div>
+        {% endfor %}
+      </dl>
+      {% endif %}
+      {% if st.note and st.note[code] %}
+      <div class="lt-comment" lang="{{ code }}"><h3>{{ notes[code] }}</h3><p>{{ st.note[code] | safe }}</p></div>
+      {% endif %}
       {% endif %}
     </div>
     {% set _ = seen.append(key) %}
     {% endfor %}
+    {% if lyrics_tabs.note and (not lyrics_tabs.note_langs or code in lyrics_tabs.note_langs) %}<p class="lt-note">{{ lyrics_tabs.note }}</p>{% endif %}
   </div>
   {% endfor %}
 
-  {% if lyrics_tabs.note %}<p class="lt-note">{{ lyrics_tabs.note }}</p>{% endif %}
+  <button type="button" class="lt-print" onclick="window.print()">Print / Save PDF</button>
 
   <div class="lt-gallery">
     {% for im in lyrics_tabs.images %}
@@ -77,7 +90,19 @@
 #lt-video { width: 100%; aspect-ratio: 16 / 9; background: #1e1008; border-radius: 6px; display: block; }
 .lt-dl { margin: 0 0 1rem; }
 .lt-stanza { position: relative; padding: 1.25rem 0; border-bottom: 1px solid var(--color-border); }
-.lt-num { display: block; font-weight: 700; color: var(--color-text); }
+.lt-num { margin: 0 0 .5rem; font-size: 1.35rem; color: #9a3412; }
+.lt-intro { margin: 0 0 1.25rem; }
+.lt-words { margin: 0 0 1rem; border-top: 1px solid var(--color-border); }
+.lt-words div { display: grid; grid-template-columns: 34% 1fr; gap: 1rem; padding: .7rem 0; border-bottom: 1px solid var(--color-border); }
+.lt-words dt { font-weight: 600; color: #7c2a0e; }
+.lt-words dd { margin: 0; }
+.lt-comment { background: #fff8ee; border: 1px solid #f0dcc2; border-radius: 8px; padding: 1rem 1.15rem; }
+.lt-comment h3 { margin: 0 0 .4rem; font-size: 1.25rem; color: #9a3412; }
+.lt-comment p { margin: 0; line-height: 1.75; }
+.lt-print { min-height: 56px; margin-top: 1.25rem; padding: .4rem 1.1rem; font: inherit; color: #9a3412; background: none;
+  border: 1px solid #9a3412; border-radius: 6px; cursor: pointer; }
+@media (max-width: 600px) { .lt-words div { grid-template-columns: 1fr; gap: .2rem; } }
+@media print { body > nav, body > footer, .recite-link, .lt-audios, .lt-tabs, #lt-video, .lt-dl, .lt-print, .lt-gallery { display: none !important; } }
 .lt-lyric, .lt-script, .lt-meaning { margin: 0 0 .75rem; }
 .lt-lyric span, .lt-script span { display: block; }
 .lt-lyric { font-family: 'VijayaDV', 'Nirmala UI', 'Noto Sans Devanagari', serif; font-size: 1.6rem; line-height: 1.6; }

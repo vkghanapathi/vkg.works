@@ -184,6 +184,7 @@ def main() -> None:
     tabs = frontmatter.load(str(song)).metadata['lyrics_tabs']
     web_dir = song.parent / cfg['slug']
     a.master_dir.mkdir(parents=True, exist_ok=True)
+    web_dir.mkdir(parents=True, exist_ok=True)
     tmp = Path(tempfile.mkdtemp(prefix='lyric-'))
     try:
         from playwright.sync_api import sync_playwright

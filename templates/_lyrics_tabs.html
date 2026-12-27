@@ -112,6 +112,7 @@
         video.currentTime = at;
         if (playing) video.play();
       }, { once: true });
+      video.preload = 'metadata';   // with 'none' the event above would not fire
       video.load();
     }
   }

@@ -608,6 +608,8 @@ def _build_context(item: ArticleData, site_url: str) -> dict:
         ctx['source_url'] = item.source_url
     if item.photos:
         ctx['photos'] = item.photos
+    if getattr(item, 'lyrics_tabs', None):
+        ctx['lyrics_tabs'] = item.lyrics_tabs
     if item.ref:
         ctx['ref'] = item.ref
     if item.category:
@@ -676,6 +678,10 @@ def _copy_item_assets(item: ArticleData, item_dir: Path) -> None:
         src = src_dir / item.audio_file
         if src.exists():
             shutil.copy2(str(src), str(item_dir / item.audio_file))
+
+    # Media folder of a song with lyrics_tabs: content/songs/{slug}/
+    if getattr(item, 'lyrics_tabs', None) and (src_dir / item.slug).is_dir():
+        shutil.copytree(str(src_dir / item.slug), str(item_dir), dirs_exist_ok=True)
 
     # Copy notation PDF
     if item.notation_pdf and item.section not in ('audio',):

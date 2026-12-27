@@ -1,32 +1,266 @@
 {
-  "slug": "ganapati-bhajan",
-  "song": "content/songs/2026-12-28-ganapati-bhajan.md",
-  "duration": 158.28,
-  "pictures": {
-    "temple": {"file": "WhatsApp Image 2026-12-28 at 04.06.45 (1).jpeg", "crop": [340, 60, 1180, 1180]},
-    "m1": {"file": "WhatsApp Image 2026-12-28 at 04.06.43.jpeg"},
-    "m2": {"file": "WhatsApp Image 2026-12-28 at 04.06.43 (1).jpeg"},
-    "m3": {"file": "WhatsApp Image 2026-12-28 at 04.06.43 (2).jpeg"},
-    "m4": {"file": "WhatsApp Image 2026-12-28 at 04.06.44 (2).jpeg"},
-    "m5": {"file": "WhatsApp Image 2026-12-28 at 04.06.45.jpeg"}
+ "slug": "ganapati-bhajan",
+ "song": "content/songs/2026-12-28-ganapati-bhajan.md",
+ "duration": 157.6,
+ "pictures": {
+  "temple": {
+   "file": "WhatsApp Image 2026-12-28 at 04.06.45 (1).jpeg",
+   "crop": [
+    340,
+    60,
+    1180,
+    1180
+   ]
   },
-  "shots": [[0, "temple"], [8, "m1"], [27, "m5"], [43.7, "m2"], [56.6, "m3"], [78, "m4"], [90, "m1"],
-            [104, "m5"], [126, "m2"], [134, "m3"], [142, "m4"], [150, "temple"]],
-  "cards": {
-    "title": {"title": "गणपति नमस्कार", "lines": ["Ganapati Bhajan"]},
-    "end": {"title": "गणपति नमस्कार", "lines": ["Lyrics by Dr. Vamshi Krishna Ghanapāṭhī", "Music made with Suno", "vkg.works/ganapati_bhajan"]}
+  "m1": {
+   "file": "WhatsApp Image 2026-12-28 at 04.06.43.jpeg"
   },
-  "cues": [
-    [0, "title", null],
-    [15.9, "refrain", 0], [21.8, "refrain", 1], [28.6, "refrain", 2], [33.2, "refrain", 3],
-    [38.2, "title", null],
-    [43.7, "v1", 0], [45.5, "v1", 1], [46.9, "v1", 2], [48.6, "v1", 3],
-    [50.0, "v2", 0], [52.0, "v2", 1], [53.7, "v2", 2], [55.4, "v2", 3],
-    [56.9, "refrain", 0], [62.6, "refrain", 1], [70.0, "refrain", 2], [73.9, "refrain", 3],
-    [79.0, "title", null],
-    [90.3, "v3", 0], [92.7, "v3", 1], [94.4, "v3", 2], [96.1, "v3", 3],
-    [97.3, "v4", 0], [99.7, "v4", 1], [101.2, "v4", 2], [103.0, "v4", 3],
-    [104.4, "refrain", 0], [111.6, "refrain", 1], [117.0, "refrain", 2], [121.6, "refrain", 3],
-    [127.0, "end", null]
+  "m2": {
+   "file": "WhatsApp Image 2026-12-28 at 04.06.43 (1).jpeg"
+  },
+  "m3": {
+   "file": "WhatsApp Image 2026-12-28 at 04.06.43 (2).jpeg"
+  },
+  "m4": {
+   "file": "WhatsApp Image 2026-12-28 at 04.06.44 (2).jpeg"
+  },
+  "m5": {
+   "file": "WhatsApp Image 2026-12-28 at 04.06.45.jpeg"
+  }
+ },
+ "shots": [
+  [
+   0,
+   "temple"
+  ],
+  [
+   9,
+   "m1"
+  ],
+  [
+   27,
+   "m5"
+  ],
+  [
+   38,
+   "m2"
+  ],
+  [
+   53.7,
+   "m3"
+  ],
+  [
+   71,
+   "m4"
+  ],
+  [
+   82,
+   "m2"
+  ],
+  [
+   92.6,
+   "m1"
+  ],
+  [
+   108.4,
+   "m5"
+  ],
+  [
+   126,
+   "m3"
+  ],
+  [
+   134,
+   "m4"
+  ],
+  [
+   142,
+   "m2"
+  ],
+  [
+   150,
+   "temple"
   ]
+ ],
+ "cards": {
+  "title": {
+   "title": "सच्चिदानन्द गणपति",
+   "lines": [
+    "Ganapati Bhajan",
+    "Sree Datta Anjaneya Kshetram, Kerala"
+   ]
+  },
+  "end": {
+   "title": "सच्चिदानन्द गणपति",
+   "lines": [
+    "Sree Datta Anjaneya Kshetram, Kerala",
+    "Composed by Dr. Vamshi Krishna Ghanapāṭhī",
+    "Music made with Suno",
+    "vkg.works/ganapati_bhajan"
+   ]
+  }
+ },
+ "cues": [
+  [
+   0,
+   "title",
+   null
+  ],
+  [
+   18.6,
+   "refrain",
+   0
+  ],
+  [
+   23.1,
+   "refrain",
+   1
+  ],
+  [
+   27.0,
+   "refrain",
+   2
+  ],
+  [
+   31.0,
+   "refrain",
+   3
+  ],
+  [
+   36.0,
+   "title",
+   null
+  ],
+  [
+   38.2,
+   "v1",
+   0
+  ],
+  [
+   40.2,
+   "v1",
+   1
+  ],
+  [
+   42.1,
+   "v1",
+   2
+  ],
+  [
+   44.1,
+   "v1",
+   3
+  ],
+  [
+   45.6,
+   "v2",
+   0
+  ],
+  [
+   48.3,
+   "v2",
+   1
+  ],
+  [
+   50.2,
+   "v2",
+   2
+  ],
+  [
+   52.2,
+   "v2",
+   3
+  ],
+  [
+   53.9,
+   "refrain",
+   0
+  ],
+  [
+   58.2,
+   "refrain",
+   1
+  ],
+  [
+   62.2,
+   "refrain",
+   2
+  ],
+  [
+   66.0,
+   "refrain",
+   3
+  ],
+  [
+   71.2,
+   "title",
+   null
+  ],
+  [
+   92.8,
+   "v3",
+   0
+  ],
+  [
+   95.1,
+   "v3",
+   1
+  ],
+  [
+   97.0,
+   "v3",
+   2
+  ],
+  [
+   99.2,
+   "v3",
+   3
+  ],
+  [
+   100.4,
+   "v4",
+   0
+  ],
+  [
+   103.2,
+   "v4",
+   1
+  ],
+  [
+   104.9,
+   "v4",
+   2
+  ],
+  [
+   107.0,
+   "v4",
+   3
+  ],
+  [
+   108.6,
+   "refrain",
+   0
+  ],
+  [
+   113.1,
+   "refrain",
+   1
+  ],
+  [
+   117.1,
+   "refrain",
+   2
+  ],
+  [
+   120.9,
+   "refrain",
+   3
+  ],
+  [
+   126.0,
+   "end",
+   null
+  ]
+ ],
+ "suffix": "-v2"
 }

@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+
+{% block title %}Compositions — vkg.works{% endblock %}
+{% block description %}Compositions by Dr. Vamshi Krishna Ghanapāṭhī with audio, text and meanings.{% endblock %}
+{% set active_section = "compose" %}
+
+{% block content %}
+<div class="page-container">
+  <h1>Compositions</h1>
+  <ul class="compose-list">
+    {% for item in items %}
+    <li>
+      <a href="/{{ item.top_level_alias }}/">{{ item.title }}</a>
+      <p>{{ item.excerpt }}</p>
+    </li>
+    {% endfor %}
+  </ul>
+</div>
+<style>
+.compose-list { list-style: none; margin: 1.5rem 0; padding: 0; font-size: 1.25rem; }
+.compose-list li { padding: 1rem 0; border-bottom: 1px solid var(--color-border); }
+.compose-list a { display: inline-block; padding: .8rem 0; font-size: 1.4rem; color: #1d5a9e; }
+.compose-list p { margin: 0; }
+</style>
+{% endblock %}

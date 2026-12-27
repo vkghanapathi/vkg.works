@@ -199,8 +199,8 @@ def main() -> None:
                     texts[lang] = render_text(cfg, tabs, lang, page, tmp)
                 b.close()
             bg_job.result()
-            jobs = [pool.submit(encode, bg, t, a.audio, a.master_dir / f"{cfg['slug']}-{lang}-1080p.mp4",
-                                web_dir / f"{cfg['slug']}-{lang}.mp4", cfg['duration'])
+            jobs = [pool.submit(encode, bg, t, a.audio, a.master_dir / f"{cfg['slug']}-{lang}{cfg.get('suffix', '')}-1080p.mp4",
+                                web_dir / f"{cfg['slug']}-{lang}{cfg.get('suffix', '')}.mp4", cfg['duration'])
                     for lang, t in texts.items()]
             for j in jobs:
                 j.result()

@@ -4,7 +4,8 @@
 {% set langs = [('te','తెలుగు'), ('kn','ಕನ್ನಡ'), ('ml','മലയാളം'), ('hi','हिन्दी'), ('en','English')] %}
 {% if lyrics_tabs.langs %}{% set langs = ([('sa','संस्कृतम्')] + langs) | selectattr(0, 'in', lyrics_tabs.langs) | list %}{% endif %}
 {% set first = lyrics_tabs.default or 'en' %}
-{% set heads = {'te': ('పల్లవి', 'చరణం'), 'kn': ('ಪಲ್ಲವಿ', 'ಚರಣ'), 'ml': ('പല്ലവി', 'ചരണം'), 'hi': ('पल्लवी', 'चरण'), 'en': ('Refrain', 'Stanza')} %}
+{% if first not in langs | map(attribute=0) | list %}{% set first = langs[0][0] %}{% endif %}
+{% set heads = {'sa': ('पल्लवी', 'चरणम्'), 'te': ('పల్లవి', 'చరణం'), 'kn': ('ಪಲ್ಲವಿ', 'ಚರಣ'), 'ml': ('പല്ലവി', 'ചരണം'), 'hi': ('पल्लवी', 'चरण'), 'en': ('Refrain', 'Stanza')} %}
 {% set notes = {'sa': 'विस्तृतव्याख्या', 'te': 'భావార్థం, వ్యాఖ్యానం', 'kn': 'ಭಾವಾರ್ಥ, ವ್ಯಾಖ್ಯಾನ', 'ml': 'വ്യാഖ്യാനം', 'hi': 'भावार्थ, व्याख्या', 'en': 'Commentary'} %}
 <section class="lt" id="lt" data-default="{{ lyrics_tabs.default or '' }}">
   {% if lyrics_tabs.intro %}<p class="lt-intro">{{ lyrics_tabs.intro }}</p>{% endif %}

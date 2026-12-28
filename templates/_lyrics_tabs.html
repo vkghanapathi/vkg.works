@@ -2,10 +2,11 @@
    Data comes from the `lyrics_tabs` frontmatter; media from content/songs/{slug}/. #}
 {% set media = '/' ~ section_name ~ '/' ~ slug ~ '/' %}
 {% set langs = [('te','తెలుగు'), ('kn','ಕನ್ನಡ'), ('ml','മലയാളം'), ('hi','हिन्दी'), ('en','English')] %}
-{% if lyrics_tabs.langs %}{% set langs = langs | selectattr(0, 'in', lyrics_tabs.langs) | list %}{% endif %}
+{% if lyrics_tabs.langs %}{% set langs = ([('sa','संस्कृतम्')] + langs) | selectattr(0, 'in', lyrics_tabs.langs) | list %}{% endif %}
+{% set first = lyrics_tabs.default or 'en' %}
 {% set heads = {'te': ('పల్లవి', 'చరణం'), 'kn': ('ಪಲ್ಲವಿ', 'ಚರಣ'), 'ml': ('പല്ലവി', 'ചരണം'), 'hi': ('पल्लवी', 'चरण'), 'en': ('Refrain', 'Stanza')} %}
-{% set notes = {'te': 'భావార్థం, వ్యాఖ్యానం', 'kn': 'ಭಾವಾರ್ಥ, ವ್ಯಾಖ್ಯಾನ', 'ml': 'വ്യാഖ്യാനം', 'hi': 'भावार्थ, व्याख्या', 'en': 'Commentary'} %}
-<section class="lt" id="lt">
+{% set notes = {'sa': 'विस्तृतव्याख्या', 'te': 'భావార్థం, వ్యాఖ్యానం', 'kn': 'ಭಾವಾರ್ಥ, ವ್ಯಾಖ್ಯಾನ', 'ml': 'വ്യാഖ്യാനം', 'hi': 'भावार्थ, व्याख्या', 'en': 'Commentary'} %}
+<section class="lt" id="lt" data-default="{{ lyrics_tabs.default or '' }}">
   {% if lyrics_tabs.intro %}<p class="lt-intro">{{ lyrics_tabs.intro }}</p>{% endif %}
   <div class="lt-audios">
     {% for a in lyrics_tabs.audio %}
@@ -25,20 +26,20 @@
   <div class="lt-tabs" role="tablist" aria-label="Language of the meaning">
     {% for code, label in langs %}
     <button type="button" role="tab" id="lt-tab-{{ code }}" data-lang="{{ code }}" lang="{{ code }}"
-            aria-controls="lt-panel-{{ code }}" aria-selected="{{ 'true' if code == 'en' else 'false' }}"
-            tabindex="{{ '0' if code == 'en' else '-1' }}">{{ label }}</button>
+            aria-controls="lt-panel-{{ code }}" aria-selected="{{ 'true' if code == first else 'false' }}"
+            tabindex="{{ '0' if code == first else '-1' }}">{{ label }}</button>
     {% endfor %}
   </div>
 
   {% if lyrics_tabs.video %}
   <video id="lt-video" controls playsinline preload="none" poster="{{ media }}{{ lyrics_tabs.poster }}"
          data-pattern="{{ media }}{{ lyrics_tabs.video }}"
-         src="{{ media }}{{ lyrics_tabs.video | replace('{lang}', 'en') }}"></video>
-  <p class="lt-dl"><a id="lt-video-dl" href="{{ media }}{{ lyrics_tabs.video | replace('{lang}', 'en') }}" download>Download this video</a></p>
+         src="{{ media }}{{ lyrics_tabs.video | replace('{lang}', first) }}"></video>
+  <p class="lt-dl"><a id="lt-video-dl" href="{{ media }}{{ lyrics_tabs.video | replace('{lang}', first) }}" download>Download this video</a></p>
   {% endif %}
 
   {% for code, label in langs %}
-  <div class="lt-panel" role="tabpanel" id="lt-panel-{{ code }}" aria-labelledby="lt-tab-{{ code }}"{% if code != 'en' %} hidden{% endif %}>
+  <div class="lt-panel" role="tabpanel" id="lt-panel-{{ code }}" aria-labelledby="lt-tab-{{ code }}"{% if code != first %} hidden{% endif %}>
     {% set seen = [] %}
     {% for key in lyrics_tabs.order %}
     {% set st = lyrics_tabs.stanzas[key] %}
@@ -76,7 +77,7 @@
   {% if lyrics_tabs.images %}
   <div class="lt-gallery">
     {% for im in lyrics_tabs.images %}
-    <a href="{{ media }}{{ im }}"><img src="{{ media }}{{ im }}" loading="lazy" alt="Kerala temple mural of Ganapati, {{ loop.index }} of {{ loop.length }}"></a>
+    <a href="{{ media }}{{ im }}"><img src="{{ media }}{{ im }}" loading="lazy" alt="{{ lyrics_tabs.image_alt or 'Kerala temple mural of Ganapati' }}, {{ loop.index }} of {{ loop.length }}"></a>
     {% endfor %}
   </div>
   {% endif %}
@@ -172,7 +173,7 @@
   });
   var saved = null;
   try { saved = localStorage.getItem('vkg-lang'); } catch (e) {}
-  var want = saved || (navigator.language || 'en').slice(0, 2);
+  var want = saved || root.dataset.default || (navigator.language || 'en').slice(0, 2);
   if (tabs.some(function (t) { return t.dataset.lang === want; })) show(want);
 })();
 </script>
